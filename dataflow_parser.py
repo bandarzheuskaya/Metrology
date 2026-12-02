@@ -216,12 +216,12 @@ class Var:
     @property
     def group(self):
         if self.reads == 0:
-            return "T"
+            return "T"  # не используется
         if self.ctrl:
-            return "C"
-        if self.modified:
-            return "M"
-        return "P"
+            return "C"  # управляющая
+        if self.from_input and not self.modified:
+            return "P"  # введена с клавиатуры и не изменяется
+        return "M"  # всё остальное: создаётся/изменяется внутри программы
 
     @property
     def label(self):

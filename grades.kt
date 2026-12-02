@@ -1,6 +1,3 @@
-// Оценки студентов и бонусы
-
-// Параметр по значению (Int): функция получает копию числа
 fun gradeOf(score: Int): String {
     var grade = ""
     if (score >= 90) {
@@ -13,7 +10,6 @@ fun gradeOf(score: Int): String {
     return grade
 }
 
-// Параметр по значению (String) и параметр со значением по умолчанию (extra)
 fun bonusFor(grade: String, extra: Int = 0): Int {
     var bonus = extra
     when (grade) {
@@ -24,7 +20,6 @@ fun bonusFor(grade: String, extra: Int = 0): Int {
     return bonus
 }
 
-// Массив по ссылке, только чтение
 fun countAbove(scores: IntArray, limit: Int): Int {
     var count = 0
     for (i in 0 until scores.size) {
@@ -35,7 +30,6 @@ fun countAbove(scores: IntArray, limit: Int): Int {
     return count
 }
 
-// Массив по ссылке, функция его изменяет
 fun addBonus(scores: IntArray, bonus: Int) {
     for (i in 0 until scores.size) {
         scores[i] = scores[i] + bonus
